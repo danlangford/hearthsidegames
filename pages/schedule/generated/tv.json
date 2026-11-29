@@ -2,7 +2,7 @@
   "label": "Upcoming Events",
   "start": "2026-11-29",
   "end": "2026-12-06",
-  "event_count": 29,
+  "event_count": 28,
   "days": [
     {
       "date": "2026-11-29",
@@ -253,12 +253,6 @@
           "time_label": "ALL DAY",
           "all_day": true,
           "events": [
-            {
-              "summary": "Git Good video game fight club",
-              "type": "spotlight",
-              "all_day": true,
-              "starts_at": "2026-12-05T00:00:00-07:00"
-            },
             {
               "summary": "MTG Commander",
               "type": "league",
