@@ -1,79 +1,9 @@
 {
   "label": "Upcoming Events",
-  "start": "2026-11-28",
-  "end": "2026-12-05",
-  "event_count": 32,
+  "start": "2026-11-29",
+  "end": "2026-12-06",
+  "event_count": 29,
   "days": [
-    {
-      "date": "2026-11-28",
-      "weekday": "SAT",
-      "groups": [
-        {
-          "time_sort_key": "ALL_DAY",
-          "time_label": "ALL DAY",
-          "all_day": true,
-          "events": [
-            {
-              "summary": "MTG Commander",
-              "type": "league",
-              "all_day": true,
-              "starts_at": "2026-11-28T00:00:00-07:00"
-            }
-          ]
-        },
-        {
-          "time_sort_key": "10:00",
-          "time_label": "10 AM",
-          "all_day": false,
-          "events": [
-            {
-              "summary": "Lorcana $1k - Attack Of The Vine $1K",
-              "type": "spotlight",
-              "all_day": false,
-              "starts_at": "2026-11-28T10:00:00-07:00"
-            }
-          ]
-        },
-        {
-          "time_sort_key": "15:00",
-          "time_label": "3 PM",
-          "all_day": false,
-          "events": [
-            {
-              "summary": "One piece Op18 Release Event",
-              "type": "spotlight",
-              "all_day": false,
-              "starts_at": "2026-11-28T15:00:00-07:00"
-            }
-          ]
-        },
-        {
-          "time_sort_key": "19:00",
-          "time_label": "7 PM",
-          "all_day": false,
-          "events": [
-            {
-              "summary": "MTG Draft",
-              "type": "league",
-              "all_day": false,
-              "starts_at": "2026-11-28T19:00:00-07:00"
-            },
-            {
-              "summary": "One piece OP-18 Release Event",
-              "type": "spotlight",
-              "all_day": false,
-              "starts_at": "2026-11-28T19:00:00-07:00"
-            },
-            {
-              "summary": "One Piece: Extended",
-              "type": "league",
-              "all_day": false,
-              "starts_at": "2026-11-28T19:00:00-07:00"
-            }
-          ]
-        }
-      ]
-    },
     {
       "date": "2026-11-29",
       "weekday": "SUN",
@@ -372,6 +302,51 @@
               "type": "league",
               "all_day": false,
               "starts_at": "2026-12-05T19:00:00-07:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "weekday": "SUN",
+      "groups": [
+        {
+          "time_sort_key": "10:00",
+          "time_label": "10 AM",
+          "all_day": false,
+          "events": [
+            {
+              "summary": "Warhammer 40k",
+              "type": "league",
+              "all_day": false,
+              "starts_at": "2026-12-06T10:00:00-07:00"
+            }
+          ]
+        },
+        {
+          "time_sort_key": "13:00",
+          "time_label": "1 PM",
+          "all_day": false,
+          "events": [
+            {
+              "summary": "Chess open play w/PowerChess",
+              "type": "league",
+              "all_day": false,
+              "starts_at": "2026-12-06T13:00:00-07:00"
+            }
+          ]
+        },
+        {
+          "time_sort_key": "19:00",
+          "time_label": "7 PM",
+          "all_day": false,
+          "events": [
+            {
+              "summary": "Gundam",
+              "type": "league",
+              "all_day": false,
+              "starts_at": "2026-12-06T19:00:00-07:00"
             }
           ]
         }
