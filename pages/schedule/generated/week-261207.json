@@ -43,12 +43,6 @@
               "type": "league",
               "all_day": false,
               "starts_at": "2026-12-08T18:00:00-07:00"
-            },
-            {
-              "summary": "Cyberpunk TCG",
-              "type": "league",
-              "all_day": false,
-              "starts_at": "2026-12-08T18:00:00-07:00"
             }
           ]
         },
@@ -93,6 +87,19 @@
               "type": "league",
               "all_day": false,
               "starts_at": "2026-12-09T18:00:00-07:00"
+            }
+          ]
+        },
+        {
+          "time_sort_key": "18:30",
+          "time_label": "6:30 PM",
+          "all_day": false,
+          "events": [
+            {
+              "summary": "Cyberpunk TCG",
+              "type": "league",
+              "all_day": false,
+              "starts_at": "2026-12-09T18:30:00-07:00"
             }
           ]
         },

@@ -2,7 +2,7 @@
   "label": "Upcoming Events",
   "start": "2026-12-07",
   "end": "2026-12-14",
-  "event_count": 26,
+  "event_count": 25,
   "days": [
     {
       "date": "2026-12-07",
@@ -40,12 +40,6 @@
           "events": [
             {
               "summary": "Chess open play w/PowerChess",
-              "type": "league",
-              "all_day": false,
-              "starts_at": "2026-12-08T18:00:00-07:00"
-            },
-            {
-              "summary": "Cyberpunk TCG",
               "type": "league",
               "all_day": false,
               "starts_at": "2026-12-08T18:00:00-07:00"
@@ -93,6 +87,19 @@
               "type": "league",
               "all_day": false,
               "starts_at": "2026-12-09T18:00:00-07:00"
+            }
+          ]
+        },
+        {
+          "time_sort_key": "18:30",
+          "time_label": "6:30 PM",
+          "all_day": false,
+          "events": [
+            {
+              "summary": "Cyberpunk TCG",
+              "type": "league",
+              "all_day": false,
+              "starts_at": "2026-12-09T18:30:00-07:00"
             }
           ]
         },
@@ -300,21 +307,15 @@
       "weekday": "MON",
       "groups": [
         {
-          "time_sort_key": "19:00",
-          "time_label": "7 PM",
-          "all_day": false,
+          "time_sort_key": "ALL_DAY",
+          "time_label": "ALL DAY",
+          "all_day": true,
           "events": [
             {
-              "summary": "Lorcana",
-              "type": "league",
-              "all_day": false,
-              "starts_at": "2026-12-14T19:00:00-07:00"
-            },
-            {
-              "summary": "Riftbound",
-              "type": "league",
-              "all_day": false,
-              "starts_at": "2026-12-14T19:00:00-07:00"
+              "summary": "Store Closed - Team Dinner",
+              "type": "spotlight",
+              "all_day": true,
+              "starts_at": "2026-12-14T00:00:00-07:00"
             }
           ]
         }
