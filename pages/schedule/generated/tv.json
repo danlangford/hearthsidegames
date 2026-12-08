@@ -1,34 +1,9 @@
 {
   "label": "Upcoming Events",
-  "start": "2026-12-07",
-  "end": "2026-12-14",
-  "event_count": 25,
+  "start": "2026-12-08",
+  "end": "2026-12-15",
+  "event_count": 27,
   "days": [
-    {
-      "date": "2026-12-07",
-      "weekday": "MON",
-      "groups": [
-        {
-          "time_sort_key": "19:00",
-          "time_label": "7 PM",
-          "all_day": false,
-          "events": [
-            {
-              "summary": "Lorcana",
-              "type": "league",
-              "all_day": false,
-              "starts_at": "2026-12-07T19:00:00-07:00"
-            },
-            {
-              "summary": "Riftbound",
-              "type": "league",
-              "all_day": false,
-              "starts_at": "2026-12-07T19:00:00-07:00"
-            }
-          ]
-        }
-      ]
-    },
     {
       "date": "2026-12-08",
       "weekday": "TUE",
@@ -316,6 +291,50 @@
               "type": "spotlight",
               "all_day": true,
               "starts_at": "2026-12-14T00:00:00-07:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "weekday": "TUE",
+      "groups": [
+        {
+          "time_sort_key": "18:00",
+          "time_label": "6 PM",
+          "all_day": false,
+          "events": [
+            {
+              "summary": "Chess open play w/PowerChess",
+              "type": "league",
+              "all_day": false,
+              "starts_at": "2026-12-15T18:00:00-07:00"
+            }
+          ]
+        },
+        {
+          "time_sort_key": "19:00",
+          "time_label": "7 PM",
+          "all_day": false,
+          "events": [
+            {
+              "summary": "Dragon Ball Super Fusion World",
+              "type": "league",
+              "all_day": false,
+              "starts_at": "2026-12-15T19:00:00-07:00"
+            },
+            {
+              "summary": "Union Arena",
+              "type": "league",
+              "all_day": false,
+              "starts_at": "2026-12-15T19:00:00-07:00"
+            },
+            {
+              "summary": "Warhammer & StarCraft TMG",
+              "type": "league",
+              "all_day": false,
+              "starts_at": "2026-12-15T19:00:00-07:00"
             }
           ]
         }
