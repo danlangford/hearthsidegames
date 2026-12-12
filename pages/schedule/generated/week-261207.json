@@ -2,7 +2,7 @@
   "label": "This Week",
   "start": "2026-12-07",
   "end": "2026-12-13",
-  "event_count": 24,
+  "event_count": 25,
   "days": [
     {
       "date": "2026-12-07",
@@ -215,6 +215,12 @@
           "time_label": "ALL DAY",
           "all_day": true,
           "events": [
+            {
+              "summary": "1yr Anniversary!",
+              "type": "spotlight",
+              "all_day": true,
+              "starts_at": "2026-12-12T00:00:00-07:00"
+            },
             {
               "summary": "MTG Commander",
               "type": "league",

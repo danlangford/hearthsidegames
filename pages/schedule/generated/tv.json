@@ -2,7 +2,7 @@
   "label": "Upcoming Events",
   "start": "2026-12-12",
   "end": "2026-12-19",
-  "event_count": 27,
+  "event_count": 29,
   "days": [
     {
       "date": "2026-12-12",
@@ -13,6 +13,12 @@
           "time_label": "ALL DAY",
           "all_day": true,
           "events": [
+            {
+              "summary": "1yr Anniversary!",
+              "type": "spotlight",
+              "all_day": true,
+              "starts_at": "2026-12-12T00:00:00-07:00"
+            },
             {
               "summary": "MTG Commander",
               "type": "league",
@@ -323,6 +329,19 @@
               "type": "spotlight",
               "all_day": false,
               "starts_at": "2026-12-19T10:00:00-07:00"
+            }
+          ]
+        },
+        {
+          "time_sort_key": "13:00",
+          "time_label": "1 PM",
+          "all_day": false,
+          "events": [
+            {
+              "summary": "Warlord Draft",
+              "type": "spotlight",
+              "all_day": false,
+              "starts_at": "2026-12-19T13:00:00-07:00"
             }
           ]
         },
