@@ -1,11 +1,11 @@
 {
-  "label": "This Week",
-  "start": "2026-12-07",
-  "end": "2026-12-13",
-  "event_count": 25,
+  "label": "Next Week",
+  "start": "2026-12-21",
+  "end": "2026-12-27",
+  "event_count": 23,
   "days": [
     {
-      "date": "2026-12-07",
+      "date": "2026-12-21",
       "weekday": "MON",
       "groups": [
         {
@@ -17,20 +17,20 @@
               "summary": "Lorcana",
               "type": "league",
               "all_day": false,
-              "starts_at": "2026-12-07T19:00:00-07:00"
+              "starts_at": "2026-12-21T19:00:00-07:00"
             },
             {
               "summary": "Riftbound",
               "type": "league",
               "all_day": false,
-              "starts_at": "2026-12-07T19:00:00-07:00"
+              "starts_at": "2026-12-21T19:00:00-07:00"
             }
           ]
         }
       ]
     },
     {
-      "date": "2026-12-08",
+      "date": "2026-12-22",
       "weekday": "TUE",
       "groups": [
         {
@@ -42,7 +42,7 @@
               "summary": "Chess open play w/PowerChess",
               "type": "league",
               "all_day": false,
-              "starts_at": "2026-12-08T18:00:00-07:00"
+              "starts_at": "2026-12-22T18:00:00-07:00"
             }
           ]
         },
@@ -55,26 +55,26 @@
               "summary": "Dragon Ball Super Fusion World",
               "type": "league",
               "all_day": false,
-              "starts_at": "2026-12-08T19:00:00-07:00"
+              "starts_at": "2026-12-22T19:00:00-07:00"
             },
             {
               "summary": "Union Arena",
               "type": "league",
               "all_day": false,
-              "starts_at": "2026-12-08T19:00:00-07:00"
+              "starts_at": "2026-12-22T19:00:00-07:00"
             },
             {
               "summary": "Warhammer & StarCraft TMG",
               "type": "league",
               "all_day": false,
-              "starts_at": "2026-12-08T19:00:00-07:00"
+              "starts_at": "2026-12-22T19:00:00-07:00"
             }
           ]
         }
       ]
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-23",
       "weekday": "WED",
       "groups": [
         {
@@ -86,7 +86,7 @@
               "summary": "Pokemon",
               "type": "league",
               "all_day": false,
-              "starts_at": "2026-12-09T18:00:00-07:00"
+              "starts_at": "2026-12-23T18:00:00-07:00"
             }
           ]
         },
@@ -99,7 +99,7 @@
               "summary": "Cyberpunk TCG",
               "type": "league",
               "all_day": false,
-              "starts_at": "2026-12-09T18:30:00-07:00"
+              "starts_at": "2026-12-23T18:30:00-07:00"
             }
           ]
         },
@@ -112,20 +112,20 @@
               "summary": "Lorcana Beauty and The Beast Series",
               "type": "league",
               "all_day": false,
-              "starts_at": "2026-12-09T19:00:00-07:00"
+              "starts_at": "2026-12-23T19:00:00-07:00"
             },
             {
               "summary": "MTG: Standard",
               "type": "league",
               "all_day": false,
-              "starts_at": "2026-12-09T19:00:00-07:00"
+              "starts_at": "2026-12-23T19:00:00-07:00"
             }
           ]
         }
       ]
     },
     {
-      "date": "2026-12-10",
+      "date": "2026-12-24",
       "weekday": "THU",
       "groups": [
         {
@@ -137,7 +137,7 @@
               "summary": "Warlord & Netrunner",
               "type": "league",
               "all_day": false,
-              "starts_at": "2026-12-10T18:00:00-07:00"
+              "starts_at": "2026-12-24T18:00:00-07:00"
             }
           ]
         },
@@ -150,20 +150,20 @@
               "summary": "Digimon",
               "type": "league",
               "all_day": false,
-              "starts_at": "2026-12-10T19:00:00-07:00"
+              "starts_at": "2026-12-24T19:00:00-07:00"
             },
             {
               "summary": "One Piece: Standard",
               "type": "league",
               "all_day": false,
-              "starts_at": "2026-12-10T19:00:00-07:00"
+              "starts_at": "2026-12-24T19:00:00-07:00"
             }
           ]
         }
       ]
     },
     {
-      "date": "2026-12-11",
+      "date": "2026-12-25",
       "weekday": "FRI",
       "groups": [
         {
@@ -175,7 +175,7 @@
               "summary": "Mahjong \ud83c\uddef\ud83c\uddf5Richii",
               "type": "league",
               "all_day": false,
-              "starts_at": "2026-12-11T14:00:00-07:00"
+              "starts_at": "2026-12-25T14:00:00-07:00"
             }
           ]
         },
@@ -188,26 +188,26 @@
               "summary": "Dragon Ball Z",
               "type": "league",
               "all_day": false,
-              "starts_at": "2026-12-11T19:00:00-07:00"
+              "starts_at": "2026-12-25T19:00:00-07:00"
             },
             {
               "summary": "MTG Draft",
               "type": "league",
               "all_day": false,
-              "starts_at": "2026-12-11T19:00:00-07:00"
+              "starts_at": "2026-12-25T19:00:00-07:00"
             },
             {
               "summary": "Utah Pathfinder League",
               "type": "league",
               "all_day": false,
-              "starts_at": "2026-12-11T19:00:00-07:00"
+              "starts_at": "2026-12-25T19:00:00-07:00"
             }
           ]
         }
       ]
     },
     {
-      "date": "2026-12-12",
+      "date": "2026-12-26",
       "weekday": "SAT",
       "groups": [
         {
@@ -216,29 +216,10 @@
           "all_day": true,
           "events": [
             {
-              "summary": "1yr Anniversary!",
-              "type": "spotlight",
-              "all_day": true,
-              "starts_at": "2026-12-12T00:00:00-07:00"
-            },
-            {
               "summary": "MTG Commander",
               "type": "league",
               "all_day": true,
-              "starts_at": "2026-12-12T00:00:00-07:00"
-            }
-          ]
-        },
-        {
-          "time_sort_key": "11:00",
-          "time_label": "11 AM",
-          "all_day": false,
-          "events": [
-            {
-              "summary": "Disney Lorcana - Hyperia City $1K",
-              "type": "spotlight",
-              "all_day": false,
-              "starts_at": "2026-12-12T11:00:00-07:00"
+              "starts_at": "2026-12-26T00:00:00-07:00"
             }
           ]
         },
@@ -251,20 +232,20 @@
               "summary": "MTG Draft",
               "type": "league",
               "all_day": false,
-              "starts_at": "2026-12-12T19:00:00-07:00"
+              "starts_at": "2026-12-26T19:00:00-07:00"
             },
             {
               "summary": "One Piece: Extended",
               "type": "league",
               "all_day": false,
-              "starts_at": "2026-12-12T19:00:00-07:00"
+              "starts_at": "2026-12-26T19:00:00-07:00"
             }
           ]
         }
       ]
     },
     {
-      "date": "2026-12-13",
+      "date": "2026-12-27",
       "weekday": "SUN",
       "groups": [
         {
@@ -276,7 +257,7 @@
               "summary": "Warhammer 40k",
               "type": "league",
               "all_day": false,
-              "starts_at": "2026-12-13T10:00:00-07:00"
+              "starts_at": "2026-12-27T10:00:00-07:00"
             }
           ]
         },
@@ -289,7 +270,7 @@
               "summary": "Chess open play w/PowerChess",
               "type": "league",
               "all_day": false,
-              "starts_at": "2026-12-13T13:00:00-07:00"
+              "starts_at": "2026-12-27T13:00:00-07:00"
             }
           ]
         },
@@ -302,7 +283,7 @@
               "summary": "Gundam",
               "type": "league",
               "all_day": false,
-              "starts_at": "2026-12-13T19:00:00-07:00"
+              "starts_at": "2026-12-27T19:00:00-07:00"
             }
           ]
         }
