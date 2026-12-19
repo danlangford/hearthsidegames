@@ -2,7 +2,7 @@
   "label": "Upcoming Events",
   "start": "2026-12-18",
   "end": "2026-12-25",
-  "event_count": 29,
+  "event_count": 27,
   "days": [
     {
       "date": "2026-12-18",
@@ -28,12 +28,6 @@
           "events": [
             {
               "summary": "Dragon Ball Z",
-              "type": "league",
-              "all_day": false,
-              "starts_at": "2026-12-18T19:00:00-07:00"
-            },
-            {
-              "summary": "MTG Draft",
               "type": "league",
               "all_day": false,
               "starts_at": "2026-12-18T19:00:00-07:00"
@@ -339,12 +333,6 @@
           "events": [
             {
               "summary": "Dragon Ball Z",
-              "type": "league",
-              "all_day": false,
-              "starts_at": "2026-12-25T19:00:00-07:00"
-            },
-            {
-              "summary": "MTG Draft",
               "type": "league",
               "all_day": false,
               "starts_at": "2026-12-25T19:00:00-07:00"
