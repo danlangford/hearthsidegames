@@ -2,7 +2,7 @@
   "label": "Upcoming Events",
   "start": "2026-12-20",
   "end": "2026-12-27",
-  "event_count": 27,
+  "event_count": 26,
   "days": [
     {
       "date": "2026-12-20",
@@ -234,19 +234,6 @@
               "type": "spotlight",
               "all_day": true,
               "starts_at": "2026-12-25T00:00:00-07:00"
-            }
-          ]
-        },
-        {
-          "time_sort_key": "14:00",
-          "time_label": "2 PM",
-          "all_day": false,
-          "events": [
-            {
-              "summary": "Mahjong \ud83c\uddef\ud83c\uddf5Richii",
-              "type": "league",
-              "all_day": false,
-              "starts_at": "2026-12-25T14:00:00-07:00"
             }
           ]
         },
