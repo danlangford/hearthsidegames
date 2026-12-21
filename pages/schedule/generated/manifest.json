@@ -1,20 +1,20 @@
 {
   "current_week": {
     "label": "This Week",
-    "start": "2026-12-14",
-    "end": "2026-12-20",
+    "start": "2026-12-21",
+    "end": "2026-12-27",
     "filename": "schedule0.png",
-    "data_filename": "week-261214.json",
-    "alias": null,
-    "event_count": 23
+    "data_filename": "week-261221.json",
+    "alias": "schedule.png",
+    "event_count": 22
   },
   "next_week": {
     "label": "Next Week",
-    "start": "2026-12-21",
-    "end": "2026-12-27",
+    "start": "2026-12-28",
+    "end": "2027-01-03",
     "filename": "schedule1.png",
-    "data_filename": "week-261221.json",
-    "alias": "schedule.png",
-    "event_count": 23
+    "data_filename": "week-261228.json",
+    "alias": null,
+    "event_count": 24
   }
 }
