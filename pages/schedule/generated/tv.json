@@ -2,7 +2,7 @@
   "label": "Upcoming Events",
   "start": "2026-12-21",
   "end": "2026-12-28",
-  "event_count": 24,
+  "event_count": 22,
   "days": [
     {
       "date": "2026-12-21",
@@ -136,19 +136,6 @@
           ]
         },
         {
-          "time_sort_key": "18:00",
-          "time_label": "6 PM",
-          "all_day": false,
-          "events": [
-            {
-              "summary": "Warlord",
-              "type": "league",
-              "all_day": false,
-              "starts_at": "2026-12-24T18:00:00-07:00"
-            }
-          ]
-        },
-        {
           "time_sort_key": "19:00",
           "time_label": "7 PM",
           "all_day": false,
@@ -193,12 +180,6 @@
           "events": [
             {
               "summary": "Dragon Ball Z",
-              "type": "league",
-              "all_day": false,
-              "starts_at": "2026-12-25T19:00:00-07:00"
-            },
-            {
-              "summary": "Utah Pathfinder League",
               "type": "league",
               "all_day": false,
               "starts_at": "2026-12-25T19:00:00-07:00"
