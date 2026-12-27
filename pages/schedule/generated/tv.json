@@ -1,47 +1,9 @@
 {
   "label": "Upcoming Events",
-  "start": "2026-12-26",
-  "end": "2027-01-02",
+  "start": "2026-12-27",
+  "end": "2027-01-03",
   "event_count": 25,
   "days": [
-    {
-      "date": "2026-12-26",
-      "weekday": "SAT",
-      "groups": [
-        {
-          "time_sort_key": "ALL_DAY",
-          "time_label": "ALL DAY",
-          "all_day": true,
-          "events": [
-            {
-              "summary": "MTG Commander",
-              "type": "league",
-              "all_day": true,
-              "starts_at": "2026-12-26T00:00:00-07:00"
-            }
-          ]
-        },
-        {
-          "time_sort_key": "19:00",
-          "time_label": "7 PM",
-          "all_day": false,
-          "events": [
-            {
-              "summary": "MTG Draft",
-              "type": "league",
-              "all_day": false,
-              "starts_at": "2026-12-26T19:00:00-07:00"
-            },
-            {
-              "summary": "One Piece: Extended",
-              "type": "league",
-              "all_day": false,
-              "starts_at": "2026-12-26T19:00:00-07:00"
-            }
-          ]
-        }
-      ]
-    },
     {
       "date": "2026-12-27",
       "weekday": "SUN",
@@ -316,6 +278,51 @@
               "type": "league",
               "all_day": false,
               "starts_at": "2027-01-02T19:00:00-07:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-03",
+      "weekday": "SUN",
+      "groups": [
+        {
+          "time_sort_key": "10:00",
+          "time_label": "10 AM",
+          "all_day": false,
+          "events": [
+            {
+              "summary": "Warhammer 40k",
+              "type": "league",
+              "all_day": false,
+              "starts_at": "2027-01-03T10:00:00-07:00"
+            }
+          ]
+        },
+        {
+          "time_sort_key": "13:00",
+          "time_label": "1 PM",
+          "all_day": false,
+          "events": [
+            {
+              "summary": "Chess open play w/PowerChess",
+              "type": "league",
+              "all_day": false,
+              "starts_at": "2027-01-03T13:00:00-07:00"
+            }
+          ]
+        },
+        {
+          "time_sort_key": "19:00",
+          "time_label": "7 PM",
+          "all_day": false,
+          "events": [
+            {
+              "summary": "Gundam",
+              "type": "league",
+              "all_day": false,
+              "starts_at": "2027-01-03T19:00:00-07:00"
             }
           ]
         }
