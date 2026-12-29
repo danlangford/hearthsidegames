@@ -2,7 +2,7 @@
   "label": "Next Week",
   "start": "2027-01-04",
   "end": "2027-01-10",
-  "event_count": 24,
+  "event_count": 25,
   "days": [
     {
       "date": "2027-01-04",
@@ -214,6 +214,19 @@
               "type": "league",
               "all_day": true,
               "starts_at": "2027-01-09T00:00:00-07:00"
+            }
+          ]
+        },
+        {
+          "time_sort_key": "14:00",
+          "time_label": "2 PM",
+          "all_day": false,
+          "events": [
+            {
+              "summary": "SoulMasters TCG League",
+              "type": "league",
+              "all_day": false,
+              "starts_at": "2027-01-09T14:00:00-07:00"
             }
           ]
         },
