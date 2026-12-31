@@ -1,60 +1,9 @@
 {
   "label": "Upcoming Events",
-  "start": "2026-12-30",
-  "end": "2027-01-06",
-  "event_count": 27,
+  "start": "2026-12-31",
+  "end": "2027-01-07",
+  "event_count": 26,
   "days": [
-    {
-      "date": "2026-12-30",
-      "weekday": "WED",
-      "groups": [
-        {
-          "time_sort_key": "18:00",
-          "time_label": "6 PM",
-          "all_day": false,
-          "events": [
-            {
-              "summary": "Pok\u00e9mon TCG & VGC",
-              "type": "league",
-              "all_day": false,
-              "starts_at": "2026-12-30T18:00:00-07:00"
-            }
-          ]
-        },
-        {
-          "time_sort_key": "18:30",
-          "time_label": "6:30 PM",
-          "all_day": false,
-          "events": [
-            {
-              "summary": "Cyberpunk TCG",
-              "type": "league",
-              "all_day": false,
-              "starts_at": "2026-12-30T18:30:00-07:00"
-            }
-          ]
-        },
-        {
-          "time_sort_key": "19:00",
-          "time_label": "7 PM",
-          "all_day": false,
-          "events": [
-            {
-              "summary": "Lorcana Beauty and The Beast Series",
-              "type": "league",
-              "all_day": false,
-              "starts_at": "2026-12-30T19:00:00-07:00"
-            },
-            {
-              "summary": "MTG: Standard",
-              "type": "league",
-              "all_day": false,
-              "starts_at": "2026-12-30T19:00:00-07:00"
-            }
-          ]
-        }
-      ]
-    },
     {
       "date": "2026-12-31",
       "weekday": "THU",
@@ -342,6 +291,44 @@
               "type": "league",
               "all_day": false,
               "starts_at": "2027-01-06T19:00:00-07:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-07",
+      "weekday": "THU",
+      "groups": [
+        {
+          "time_sort_key": "18:00",
+          "time_label": "6 PM",
+          "all_day": false,
+          "events": [
+            {
+              "summary": "Warlord & Netrunner",
+              "type": "league",
+              "all_day": false,
+              "starts_at": "2027-01-07T18:00:00-07:00"
+            }
+          ]
+        },
+        {
+          "time_sort_key": "19:00",
+          "time_label": "7 PM",
+          "all_day": false,
+          "events": [
+            {
+              "summary": "Digimon",
+              "type": "league",
+              "all_day": false,
+              "starts_at": "2027-01-07T19:00:00-07:00"
+            },
+            {
+              "summary": "One Piece: Standard",
+              "type": "league",
+              "all_day": false,
+              "starts_at": "2027-01-07T19:00:00-07:00"
             }
           ]
         }
