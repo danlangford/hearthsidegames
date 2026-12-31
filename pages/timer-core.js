@@ -38,7 +38,9 @@ export function createTimer(id, name, durationMs = DEFAULT_DURATION_MS) {
 }
 
 export function remainingTime(timer, now = Date.now()) {
-    return Math.max(0, timer.deadline === null ? timer.remainingMs : timer.deadline - now);
+    if (timer.deadline === null) return timer.remainingMs;
+    // A countdown begins at the next whole second, without showing an extra second before then.
+    return Math.min(timer.remainingMs, Math.max(0, Math.ceil((timer.deadline - now) / 1000) * 1000));
 }
 
 export function timerStatus(timer, now = Date.now()) {
@@ -47,22 +49,15 @@ export function timerStatus(timer, now = Date.now()) {
     return timer.remainingMs === timer.durationMs ? 'ready' : 'paused';
 }
 
-// Sample the presentation clock at a shared wall-clock second. The real
-// deadlines and pause/resume arithmetic keep their original precision.
-// Cap at the starting remaining time so a mid-second start never displays
-// an extra second. A clock reaches zero on the first tick after its deadline.
-export function displayState(timer, now = Date.now()) {
-    const displayNow = Math.floor(now / 1000) * 1000;
-    return {
-        remainingMs: Math.min(timer.remainingMs, remainingTime(timer, displayNow)),
-        status: timerStatus(timer, displayNow)
-    };
+// Align new deadlines to the wall clock's next second, including after a pause.
+function nextSecond(now) {
+    return Math.ceil(now / 1000) * 1000;
 }
 
 export function startTimer(timer, now = Date.now()) {
     const remaining = remainingTime(timer, now);
     if (timer.deadline === null && remaining > 0) {
-        timer.deadline = now + remaining;
+        timer.deadline = nextSecond(now) + remaining;
     }
 }
 
@@ -80,7 +75,7 @@ export function setDuration(timer, durationMs, now = Date.now()) {
     const running = timerStatus(timer, now) === 'running';
     timer.durationMs = durationMs;
     timer.remainingMs = durationMs;
-    timer.deadline = running ? now + durationMs : null;
+    timer.deadline = running ? nextSecond(now) + durationMs : null;
 }
 
 // Select the grid with the largest usable readout, accounting for the

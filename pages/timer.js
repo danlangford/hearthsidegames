@@ -1,5 +1,5 @@
 import {
-    DEFAULT_DURATION_MS, parseDuration, formatTime, createTimer, displayState,
+    DEFAULT_DURATION_MS, parseDuration, formatTime, createTimer, remainingTime,
     timerStatus, startTimer, pauseTimer, resetTimer, setDuration, chooseLayout, restoreTimers
 } from './timer-core.js';
 
@@ -66,7 +66,8 @@ function inlineEdit(input, commit, fit) {
 function updateCard(timer, now = Date.now()) {
     const view = cards.get(timer.id);
     if (!view) return;
-    const { status, remainingMs } = displayState(timer, now);
+    const remainingMs = remainingTime(timer, now);
+    const status = timerStatus(timer, now);
     // Finish a running timer exactly once, even after sleeping or reloading.
     if (status === 'expired' && timer.deadline !== null) {
         pauseTimer(timer, now);

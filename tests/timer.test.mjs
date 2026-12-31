@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-    parseDuration, formatTime, createTimer, remainingTime, timerStatus, displayState,
+    parseDuration, formatTime, createTimer, remainingTime, timerStatus,
     startTimer, pauseTimer, resetTimer, setDuration, chooseLayout, restoreTimers
 } from '../pages/timer-core.js';
 
@@ -78,40 +78,42 @@ test('layout uses the whole screen and grows a vertical scroll area only when ne
 });
 
 
-test('offset starts share visible second boundaries without modifying their deadlines', () => {
+test('staggered starts begin at the next whole second and tick together', () => {
     const first = createTimer(1, 'Pokémon', 6000);
     const second = createTimer(2, 'MTG', 9000);
     startTimer(first, 100);
-    startTimer(second, 600);
+    startTimer(second, 1600);
 
-    const readout = now => [first, second].map(timer => formatTime(displayState(timer, now).remainingMs));
-    // Different sub-second starts must not add a displayed second.
-    assert.equal(formatTime(displayState(first, 100).remainingMs), '00:06');
-    assert.equal(formatTime(displayState(second, 600).remainingMs), '00:09');
+    const readout = now => [first, second].map(timer => formatTime(remainingTime(timer, now)));
+    assert.equal(first.deadline, 7000);
+    assert.equal(second.deadline, 11000);
+    assert.equal(formatTime(remainingTime(first, 100)), '00:06');
     assert.deepEqual(readout(1999), ['00:06', '00:09']);
-    assert.deepEqual(readout(2000), ['00:05', '00:08']);
-    assert.deepEqual(readout(2500), ['00:05', '00:08']);
-    assert.deepEqual(readout(2999), ['00:05', '00:08']);
-    assert.deepEqual(readout(3000), ['00:04', '00:07']);
-    assert.equal(first.deadline, 6100);
-    assert.equal(second.deadline, 9600);
-    assert.equal(remainingTime(first, 2750), 3350);
-    assert.equal(remainingTime(second, 2750), 6850);
+    assert.deepEqual(readout(2000), ['00:05', '00:09']);
+    assert.deepEqual(readout(2999), ['00:05', '00:09']);
+    assert.deepEqual(readout(3000), ['00:04', '00:08']);
+    assert.deepEqual(readout(3999), ['00:04', '00:08']);
+    assert.deepEqual(readout(4000), ['00:03', '00:07']);
 });
 
-test('a synchronized readout never expires early, and resumes from the exact paused time', () => {
+test('pause retains the displayed seconds; resume and duration edits align to the next second', () => {
     const timer = createTimer(1, 'Round', 5000);
     startTimer(timer, 350);
     pauseTimer(timer, 2400);
-    assert.equal(timer.remainingMs, 2950);
-    assert.equal(formatTime(displayState(timer, 3000).remainingMs), '00:03');
+    assert.equal(timer.remainingMs, 4000);
+    assert.equal(formatTime(remainingTime(timer, 3000)), '00:04');
     startTimer(timer, 3600);
-    assert.equal(timer.deadline, 6550);
-    assert.equal(formatTime(displayState(timer, 3600).remainingMs), '00:03');
-    assert.equal(timerStatus(timer, 6550), 'expired');
-    assert.equal(displayState(timer, 6999).status, 'running');
-    assert.equal(formatTime(displayState(timer, 6999).remainingMs), '00:01');
-    assert.deepEqual(displayState(timer, 7000), { remainingMs: 0, status: 'expired' });
+    assert.equal(timer.deadline, 8000);
+    assert.equal(formatTime(remainingTime(timer, 3600)), '00:04');
+    assert.equal(formatTime(remainingTime(timer, 4000)), '00:04');
+    assert.equal(formatTime(remainingTime(timer, 5000)), '00:03');
+    assert.equal(timerStatus(timer, 7999), 'running');
+    assert.equal(timerStatus(timer, 8000), 'expired');
+    assert.equal(remainingTime(timer, 8000), 0);
     resetTimer(timer);
-    assert.equal(formatTime(displayState(timer, 7450).remainingMs), '00:05');
+    startTimer(timer, 8350);
+    setDuration(timer, 3000, 9550);
+    assert.equal(timer.deadline, 13000);
+    assert.equal(remainingTime(timer, 9550), 3000);
+    assert.equal(remainingTime(timer, 11000), 2000);
 });
