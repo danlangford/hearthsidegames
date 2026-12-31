@@ -1,0 +1,29 @@
+name: Round timer tests
+on:
+  pull_request:
+    paths:
+      - 'pages/timer/**'
+      - 'pages/timer*.js'
+      - 'pages/timer.css'
+      - 'tests/timer.test.mjs'
+      - '.github/workflows/timer_tests.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'pages/timer/**'
+      - 'pages/timer*.js'
+      - 'pages/timer.css'
+      - 'tests/timer.test.mjs'
+      - '.github/workflows/timer_tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test tests/timer.test.mjs

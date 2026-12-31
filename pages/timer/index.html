@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Hearthside Games round timers for tournament displays.">
+    <meta name="theme-color" content="#171512">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
+    <title>Round Timers | Hearthside Games</title>
+    <link rel="icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../timer.css">
+</head>
+<body>
+    <header class="toolbar">
+        <div class="identity">
+            <img src="../flame-deck-compat.svg" alt="Hearthside Games">
+            <h1>Round Timers</h1>
+        </div>
+        <div class="toolbar-actions">
+            <button type="button" id="add-timer" class="primary">+ Add timer</button>
+            <button type="button" id="fullscreen">Full screen</button>
+        </div>
+        <p id="hint" class="hint" role="status">Click a name or time to edit. Enter minutes, MM:SS or H:MM:SS.</p>
+    </header>
+    <main id="board" aria-label="Tournament timers">
+        <div id="grid" class="timer-grid"></div>
+        <div id="empty" class="empty" hidden>
+            <p>No timers on this screen.</p>
+            <button type="button" id="empty-add" class="primary">+ Add timer</button>
+        </div>
+    </main>
+    <template id="timer-template">
+        <article class="timer-card">
+            <div class="timer-face">
+                <div class="timer-readout">
+                    <input class="timer-name" type="text" maxlength="40" spellcheck="false" title="Click to edit the timer name">
+                    <input class="timer-value" type="text" inputmode="text" maxlength="8" spellcheck="false" title="Click to set the round duration">
+                </div>
+            </div>
+            <div class="timer-controls">
+                <span class="timer-status" role="status"></span>
+                <div class="timer-actions">
+                    <button class="start-pause primary" type="button">Start</button>
+                    <button class="reset" type="button">Reset</button>
+                    <button class="remove" type="button">Remove</button>
+                </div>
+            </div>
+        </article>
+    </template>
+    <script type="module" src="../timer.js"></script>
+</body>
+</html>
