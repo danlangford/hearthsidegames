@@ -47,6 +47,18 @@ export function timerStatus(timer, now = Date.now()) {
     return timer.remainingMs === timer.durationMs ? 'ready' : 'paused';
 }
 
+// Sample the presentation clock at a shared wall-clock second. The real
+// deadlines and pause/resume arithmetic keep their original precision.
+// Cap at the starting remaining time so a mid-second start never displays
+// an extra second. A clock reaches zero on the first tick after its deadline.
+export function displayState(timer, now = Date.now()) {
+    const displayNow = Math.floor(now / 1000) * 1000;
+    return {
+        remainingMs: Math.min(timer.remainingMs, remainingTime(timer, displayNow)),
+        status: timerStatus(timer, displayNow)
+    };
+}
+
 export function startTimer(timer, now = Date.now()) {
     const remaining = remainingTime(timer, now);
     if (timer.deadline === null && remaining > 0) {

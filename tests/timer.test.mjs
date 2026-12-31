@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-    parseDuration, formatTime, createTimer, remainingTime, timerStatus,
+    parseDuration, formatTime, createTimer, remainingTime, timerStatus, displayState,
     startTimer, pauseTimer, resetTimer, setDuration, chooseLayout, restoreTimers
 } from '../pages/timer-core.js';
 
@@ -75,4 +75,43 @@ test('layout uses the whole screen and grows a vertical scroll area only when ne
         }
     }
     assert.equal(chooseLayout(3, 320, 650).columns, 1);
+});
+
+
+test('offset starts share visible second boundaries without modifying their deadlines', () => {
+    const first = createTimer(1, 'Pokémon', 6000);
+    const second = createTimer(2, 'MTG', 9000);
+    startTimer(first, 100);
+    startTimer(second, 600);
+
+    const readout = now => [first, second].map(timer => formatTime(displayState(timer, now).remainingMs));
+    // Different sub-second starts must not add a displayed second.
+    assert.equal(formatTime(displayState(first, 100).remainingMs), '00:06');
+    assert.equal(formatTime(displayState(second, 600).remainingMs), '00:09');
+    assert.deepEqual(readout(1999), ['00:06', '00:09']);
+    assert.deepEqual(readout(2000), ['00:05', '00:08']);
+    assert.deepEqual(readout(2500), ['00:05', '00:08']);
+    assert.deepEqual(readout(2999), ['00:05', '00:08']);
+    assert.deepEqual(readout(3000), ['00:04', '00:07']);
+    assert.equal(first.deadline, 6100);
+    assert.equal(second.deadline, 9600);
+    assert.equal(remainingTime(first, 2750), 3350);
+    assert.equal(remainingTime(second, 2750), 6850);
+});
+
+test('a synchronized readout never expires early, and resumes from the exact paused time', () => {
+    const timer = createTimer(1, 'Round', 5000);
+    startTimer(timer, 350);
+    pauseTimer(timer, 2400);
+    assert.equal(timer.remainingMs, 2950);
+    assert.equal(formatTime(displayState(timer, 3000).remainingMs), '00:03');
+    startTimer(timer, 3600);
+    assert.equal(timer.deadline, 6550);
+    assert.equal(formatTime(displayState(timer, 3600).remainingMs), '00:03');
+    assert.equal(timerStatus(timer, 6550), 'expired');
+    assert.equal(displayState(timer, 6999).status, 'running');
+    assert.equal(formatTime(displayState(timer, 6999).remainingMs), '00:01');
+    assert.deepEqual(displayState(timer, 7000), { remainingMs: 0, status: 'expired' });
+    resetTimer(timer);
+    assert.equal(formatTime(displayState(timer, 7450).remainingMs), '00:05');
 });

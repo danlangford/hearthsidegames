@@ -1,5 +1,5 @@
 import {
-    DEFAULT_DURATION_MS, parseDuration, formatTime, createTimer, remainingTime,
+    DEFAULT_DURATION_MS, parseDuration, formatTime, createTimer, displayState,
     timerStatus, startTimer, pauseTimer, resetTimer, setDuration, chooseLayout, restoreTimers
 } from './timer-core.js';
 
@@ -66,14 +66,14 @@ function inlineEdit(input, commit, fit) {
 function updateCard(timer, now = Date.now()) {
     const view = cards.get(timer.id);
     if (!view) return;
-    const status = timerStatus(timer, now);
+    const { status, remainingMs } = displayState(timer, now);
     // Finish a running timer exactly once, even after sleeping or reloading.
     if (status === 'expired' && timer.deadline !== null) {
         pauseTimer(timer, now);
         save();
     }
     if (document.activeElement !== view.time) {
-        const value = formatTime(remainingTime(timer, now));
+        const value = formatTime(remainingMs);
         if (view.time.value !== value) {
             view.time.value = value;
             fitClock(view.time);
@@ -209,5 +209,13 @@ function tick() {
     const now = Date.now();
     for (const timer of timers) updateCard(timer, now);
 }
-setInterval(tick, 200);
-document.addEventListener('visibilitychange', tick);
+let tickTimeout;
+function scheduleTick() {
+    clearTimeout(tickTimeout);
+    tick();
+    // One display update for every timer on each whole-second boundary.
+    // Recalculate from the clock after delays instead of accumulating drift.
+    tickTimeout = setTimeout(scheduleTick, 1000 - Date.now() % 1000);
+}
+scheduleTick();
+document.addEventListener('visibilitychange', scheduleTick);
