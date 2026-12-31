@@ -76,3 +76,44 @@ test('layout uses the whole screen and grows a vertical scroll area only when ne
     }
     assert.equal(chooseLayout(3, 320, 650).columns, 1);
 });
+
+
+test('staggered starts begin at the next whole second and tick together', () => {
+    const first = createTimer(1, 'Pokémon', 6000);
+    const second = createTimer(2, 'MTG', 9000);
+    startTimer(first, 100);
+    startTimer(second, 1600);
+
+    const readout = now => [first, second].map(timer => formatTime(remainingTime(timer, now)));
+    assert.equal(first.deadline, 7000);
+    assert.equal(second.deadline, 11000);
+    assert.equal(formatTime(remainingTime(first, 100)), '00:06');
+    assert.deepEqual(readout(1999), ['00:06', '00:09']);
+    assert.deepEqual(readout(2000), ['00:05', '00:09']);
+    assert.deepEqual(readout(2999), ['00:05', '00:09']);
+    assert.deepEqual(readout(3000), ['00:04', '00:08']);
+    assert.deepEqual(readout(3999), ['00:04', '00:08']);
+    assert.deepEqual(readout(4000), ['00:03', '00:07']);
+});
+
+test('pause retains the displayed seconds; resume and duration edits align to the next second', () => {
+    const timer = createTimer(1, 'Round', 5000);
+    startTimer(timer, 350);
+    pauseTimer(timer, 2400);
+    assert.equal(timer.remainingMs, 4000);
+    assert.equal(formatTime(remainingTime(timer, 3000)), '00:04');
+    startTimer(timer, 3600);
+    assert.equal(timer.deadline, 8000);
+    assert.equal(formatTime(remainingTime(timer, 3600)), '00:04');
+    assert.equal(formatTime(remainingTime(timer, 4000)), '00:04');
+    assert.equal(formatTime(remainingTime(timer, 5000)), '00:03');
+    assert.equal(timerStatus(timer, 7999), 'running');
+    assert.equal(timerStatus(timer, 8000), 'expired');
+    assert.equal(remainingTime(timer, 8000), 0);
+    resetTimer(timer);
+    startTimer(timer, 8350);
+    setDuration(timer, 3000, 9550);
+    assert.equal(timer.deadline, 13000);
+    assert.equal(remainingTime(timer, 9550), 3000);
+    assert.equal(remainingTime(timer, 11000), 2000);
+});
