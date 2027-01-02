@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
     parseDuration, formatTime, createTimer, remainingTime, timerStatus,
-    startTimer, pauseTimer, resetTimer, setDuration, chooseLayout, restoreTimers
+    startTimer, pauseTimer, resetTimer, setDuration, chooseLayout, restoreTimers,
+    todayDeadline, setTargetTime, isClockTimer, useDuration
 } from '../pages/timer-core.js';
 
 test('enter minutes, minutes:seconds, or hours:minutes:seconds', () => {
@@ -116,4 +117,45 @@ test('pause retains the displayed seconds; resume and duration edits align to th
     assert.equal(timer.deadline, 13000);
     assert.equal(remainingTime(timer, 9550), 3000);
     assert.equal(remainingTime(timer, 11000), 2000);
+});
+
+
+test('Until timers count down to today’s local clock time without rounding the target', () => {
+    const now = new Date(2027, 0, 2, 10, 35, 0, 400).getTime();
+    const registration = createTimer(1, 'Registration due');
+    const round = createTimer(2, 'Round one starts');
+    setTargetTime(registration, todayDeadline('10:45', now));
+    setTargetTime(round, todayDeadline('11:00', now));
+    assert.equal(formatTime(remainingTime(registration, now)), '10:00');
+    assert.equal(formatTime(remainingTime(round, now)), '25:00');
+    assert.equal(timerStatus(registration, now), 'running');
+    const deadline = registration.targetTime;
+    assert.equal(formatTime(remainingTime(registration, deadline - 1)), '00:01');
+    assert.equal(timerStatus(registration, deadline), 'expired');
+    assert.equal(remainingTime(registration, deadline + 86400000), 0);
+    assert.equal(formatTime(remainingTime(round, deadline)), '15:00');
+    for (const str of ['25:00', '10:60', '10:00 AM', '1:00', '']) assert.equal(todayDeadline(str, now), null);
+    assert.ok(todayDeadline('08:00', now) < now);
+});
+
+test('Until mode survives reload and does not change duration settings', () => {
+    const now = new Date(2027, 0, 2, 10, 35, 0).getTime();
+    const timer = createTimer(1, 'Round', 50 * 60000);
+    const old = createTimer(2, 'Other', 60000);
+    startTimer(old, now);
+    setTargetTime(timer, todayDeadline('11:00', now));
+    pauseTimer(timer, now + 1000);
+    resetTimer(timer);
+    startTimer(timer, now + 3000);
+    setDuration(timer, 60000, now + 4000);
+    const [restored, other] = restoreTimers(JSON.stringify([timer, old]));
+    assert.equal(isClockTimer(restored), true);
+    assert.equal(isClockTimer(other), false);
+    assert.equal(remainingTime(restored, now + 10000), 1490000);
+    assert.equal(remainingTime(other, now + 10000), 50000);
+    useDuration(restored);
+    assert.equal(isClockTimer(restored), false);
+    assert.equal(timerStatus(restored, now), 'ready');
+    assert.equal(remainingTime(restored, now), 3000000);
+    assert.equal(restoreTimers(JSON.stringify([{ ...timer, targetTime: '11:00' }])), null);
 });
