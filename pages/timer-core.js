@@ -37,7 +37,37 @@ export function createTimer(id, name, durationMs = DEFAULT_DURATION_MS) {
     return { id, name, durationMs, remainingMs: durationMs, deadline: null };
 }
 
+// A clock-time timer is independent of the duration timer's pause/reset state.
+// Resolve the selected time to today's local calendar date once, so refreshes
+// and midnight never silently move an expired deadline to another day.
+export function todayDeadline(text, now = Date.now()) {
+    const match = /^(\d{2}):(\d{2})$/.exec(text);
+    if (!match) return null;
+    const [, hour, minute] = match.map(Number);
+    if (hour > 23 || minute > 59) return null;
+    const date = new Date(now);
+    date.setHours(hour, minute, 0, 0);
+    // Reject a non-existent local time during a daylight-saving transition.
+    return date.getHours() === hour && date.getMinutes() === minute ? date.getTime() : null;
+}
+
+export function setTargetTime(timer, targetTime) {
+    timer.targetTime = targetTime;
+    timer.deadline = null;
+    timer.remainingMs = timer.durationMs;
+}
+
+export function isClockTimer(timer) {
+    return Number.isSafeInteger(timer.targetTime);
+}
+
+export function useDuration(timer) {
+    delete timer.targetTime;
+    resetTimer(timer);
+}
+
 export function remainingTime(timer, now = Date.now()) {
+    if (isClockTimer(timer)) return Math.max(0, Math.ceil((timer.targetTime - now) / 1000) * 1000);
     if (timer.deadline === null) return timer.remainingMs;
     // A countdown begins at the next whole second, without showing an extra second before then.
     return Math.min(timer.remainingMs, Math.max(0, Math.ceil((timer.deadline - now) / 1000) * 1000));
@@ -45,7 +75,7 @@ export function remainingTime(timer, now = Date.now()) {
 
 export function timerStatus(timer, now = Date.now()) {
     if (remainingTime(timer, now) === 0) return 'expired';
-    if (timer.deadline !== null) return 'running';
+    if (isClockTimer(timer) || timer.deadline !== null) return 'running';
     return timer.remainingMs === timer.durationMs ? 'ready' : 'paused';
 }
 
@@ -55,6 +85,7 @@ function nextSecond(now) {
 }
 
 export function startTimer(timer, now = Date.now()) {
+    if (isClockTimer(timer)) return;
     const remaining = remainingTime(timer, now);
     if (timer.deadline === null && remaining > 0) {
         timer.deadline = nextSecond(now) + remaining;
@@ -62,16 +93,19 @@ export function startTimer(timer, now = Date.now()) {
 }
 
 export function pauseTimer(timer, now = Date.now()) {
+    if (isClockTimer(timer)) return;
     timer.remainingMs = remainingTime(timer, now);
     timer.deadline = null;
 }
 
 export function resetTimer(timer) {
+    if (isClockTimer(timer)) return;
     timer.remainingMs = timer.durationMs;
     timer.deadline = null;
 }
 
 export function setDuration(timer, durationMs, now = Date.now()) {
+    if (isClockTimer(timer)) return;
     const running = timerStatus(timer, now) === 'running';
     timer.durationMs = durationMs;
     timer.remainingMs = durationMs;
@@ -111,7 +145,9 @@ export function restoreTimers(value) {
             return typeof timer.name === 'string' && timer.name.trim() && timer.name.length <= 40
                 && Number.isSafeInteger(timer.durationMs) && timer.durationMs > 0 && timer.durationMs <= MAX_DURATION_MS
                 && Number.isFinite(timer.remainingMs) && timer.remainingMs >= 0 && timer.remainingMs <= timer.durationMs
-                && (timer.deadline === null || Number.isFinite(timer.deadline));
+                && (timer.deadline === null || Number.isFinite(timer.deadline))
+                && (timer.targetTime === undefined || (Number.isSafeInteger(timer.targetTime)
+                    && Math.abs(timer.targetTime) <= 8640000000000000 && timer.deadline === null));
         })) return null;
         return parsed;
     } catch {

@@ -132,3 +132,24 @@ button:disabled { opacity: .45; cursor: default; }
     button { min-height: 40px; }
     .timer-actions button { min-height: 38px; }
 }
+
+.timer-value[readonly] { cursor: default; }
+.timer-value[readonly]:hover { border-color: transparent; }
+#clock-editor {
+    width: min(360px, calc(100% - 24px));
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px;
+    color: #fff8ed;
+    background: #242019;
+}
+#clock-editor::backdrop { background: #0009; }
+#clock-editor h2 { margin: 0 0 12px; font-size: 1.2rem; }
+.mode-choices { display: flex; gap: 16px; border: 0; padding: 0; margin: 0 0 14px; }
+.mode-choices legend { margin-bottom: 6px; color: #cdbfa9; font-size: .85rem; }
+.mode-choices label { display: flex; align-items: center; gap: 4px; cursor: pointer; }
+#target-label { display: grid; gap: 6px; font-weight: 600; }
+#target-time { padding: 8px; font: inherit; color: inherit; background: #332c24; border: 1px solid var(--line); border-radius: 6px; }
+.editor-hint { font-size: .85rem; color: #cdbfa9; }
+.editor-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+#clock-error { color: #ffb4a7; }

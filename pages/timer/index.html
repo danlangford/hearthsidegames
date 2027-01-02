@@ -20,7 +20,7 @@
             <button type="button" id="add-timer" class="primary">+ Add timer</button>
             <button type="button" id="fullscreen">Full screen</button>
         </div>
-        <p id="hint" class="hint" role="status">Click a name or time to edit. Enter minutes, MM:SS or H:MM:SS.</p>
+        <p id="hint" class="hint" role="status">Click a name or duration to edit (minutes, MM:SS or H:MM:SS). Choose Until for a clock-time deadline.</p>
     </header>
     <main id="board" aria-label="Tournament timers">
         <div id="grid" class="timer-grid"></div>
@@ -42,11 +42,31 @@
                 <div class="timer-actions">
                     <button class="start-pause primary" type="button">Start</button>
                     <button class="reset" type="button">Reset</button>
+                    <button class="until" type="button">Until…</button>
                     <button class="remove" type="button">Remove</button>
                 </div>
             </div>
         </article>
     </template>
+    <dialog id="clock-editor" aria-labelledby="clock-editor-title">
+        <form id="clock-form">
+            <h2 id="clock-editor-title">Timer mode</h2>
+            <fieldset class="mode-choices">
+                <legend>Count down by</legend>
+                <label><input type="radio" name="mode" value="duration"> Duration</label>
+                <label><input type="radio" name="mode" value="until"> Until</label>
+            </fieldset>
+            <label id="target-label" for="target-time">Today's local time
+                <input id="target-time" type="time" required>
+            </label>
+            <p class="editor-hint" id="clock-help">Counts down immediately and reaches zero at the selected time, even if that time has already passed.</p>
+            <p id="clock-error" role="alert" hidden></p>
+            <div class="editor-actions">
+                <button id="clock-cancel" type="button">Cancel</button>
+                <button type="submit" class="primary">Apply</button>
+            </div>
+        </form>
+    </dialog>
     <script type="module" src="../timer.js"></script>
 </body>
 </html>

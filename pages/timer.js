@@ -1,6 +1,7 @@
 import {
     DEFAULT_DURATION_MS, parseDuration, formatTime, createTimer, remainingTime,
-    timerStatus, startTimer, pauseTimer, resetTimer, setDuration, chooseLayout, restoreTimers
+    timerStatus, startTimer, pauseTimer, resetTimer, setDuration, chooseLayout, restoreTimers,
+    todayDeadline, setTargetTime, isClockTimer, useDuration
 } from './timer-core.js';
 
 const STORAGE_KEY = 'hearthside.roundTimers.v1';
@@ -12,6 +13,69 @@ const hint = document.getElementById('hint');
 const fullscreen = document.getElementById('fullscreen');
 const helpText = hint.textContent;
 const cards = new Map();
+const clockEditor = document.getElementById('clock-editor');
+const clockForm = document.getElementById('clock-form');
+const targetTime = document.getElementById('target-time');
+const targetLabel = document.getElementById('target-label');
+const clockHelp = document.getElementById('clock-help');
+const clockError = document.getElementById('clock-error');
+let editingTimer = null;
+
+function timeInputValue(time) {
+    const date = new Date(time);
+    return [date.getHours(), date.getMinutes()].map(number => String(number).padStart(2, '0')).join(':');
+}
+
+function formatTargetTime(time) {
+    const target = new Date(time);
+    const today = new Date();
+    const options = { hour: 'numeric', minute: '2-digit' };
+    if (target.toDateString() !== today.toDateString()) Object.assign(options, { month: 'short', day: 'numeric' });
+    return target.toLocaleString(undefined, options);
+}
+
+function updateClockEditor() {
+    const until = clockForm.elements.mode.value === 'until';
+    targetLabel.hidden = !until;
+    clockHelp.hidden = !until;
+    targetTime.disabled = !until;
+    clockError.hidden = true;
+}
+
+function openClockEditor(timer) {
+    editingTimer = timer;
+    // The Until control is a shortcut directly into the clock-time option.
+    clockForm.elements.mode.value = 'until';
+    const now = new Date();
+    const soon = new Date(Math.min(now.getTime() + 15 * 60000, new Date(now).setHours(23, 59, 0, 0)));
+    targetTime.value = timeInputValue(isClockTimer(timer) ? timer.targetTime : soon);
+    updateClockEditor();
+    clockEditor.showModal();
+}
+
+clockForm.addEventListener('change', event => {
+    if (event.target.name === 'mode') updateClockEditor();
+});
+document.getElementById('clock-cancel').addEventListener('click', () => clockEditor.close());
+clockForm.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!editingTimer) return;
+    if (clockForm.elements.mode.value === 'duration') {
+        if (isClockTimer(editingTimer)) useDuration(editingTimer);
+    } else {
+        const deadline = todayDeadline(targetTime.value);
+        if (deadline === null) {
+            clockError.textContent = 'Choose a valid local time.';
+            clockError.hidden = false;
+            return;
+        }
+        setTargetTime(editingTimer, deadline);
+    }
+    save();
+    updateCard(editingTimer);
+    clockEditor.close();
+});
+clockEditor.addEventListener('close', () => { editingTimer = null; });
 
 let timers = null;
 try {
@@ -44,7 +108,7 @@ function inlineEdit(input, commit, fit) {
     let original = '';
     input.addEventListener('focus', () => {
         original = input.value;
-        input.select();
+        if (!input.readOnly) input.select();
     });
     input.addEventListener('input', () => fit(input));
     input.addEventListener('blur', () => {
@@ -69,11 +133,11 @@ function updateCard(timer, now = Date.now()) {
     const remainingMs = remainingTime(timer, now);
     const status = timerStatus(timer, now);
     // Finish a running timer exactly once, even after sleeping or reloading.
-    if (status === 'expired' && timer.deadline !== null) {
+    if (status === 'expired' && !isClockTimer(timer) && timer.deadline !== null) {
         pauseTimer(timer, now);
         save();
     }
-    if (document.activeElement !== view.time) {
+    if (isClockTimer(timer) || document.activeElement !== view.time) {
         const value = formatTime(remainingMs);
         if (view.time.value !== value) {
             view.time.value = value;
@@ -90,8 +154,15 @@ function updateCard(timer, now = Date.now()) {
         view.toggle.textContent = status === 'running' ? 'Pause' : status === 'paused' ? 'Resume' : 'Start';
         view.toggle.disabled = status === 'expired';
     }
+    const clock = isClockTimer(timer);
+    view.time.readOnly = clock;
+    view.time.title = clock ? 'Countdown to ' + formatTargetTime(timer.targetTime) : 'Click to set the round duration';
+    view.toggle.hidden = clock;
+    view.reset.hidden = clock;
+    view.until.textContent = clock ? 'Until ' + formatTargetTime(timer.targetTime) : 'Until…';
+    view.until.setAttribute('aria-label', 'Set timer mode for ' + timer.name);
     view.name.setAttribute('aria-label', 'Name of ' + timer.name);
-    view.time.setAttribute('aria-label', 'Set round duration for ' + timer.name);
+    view.time.setAttribute('aria-label', (clock ? 'Time remaining for ' : 'Set round duration for ') + timer.name);
     view.toggle.setAttribute('aria-label', view.toggle.textContent + ' ' + timer.name);
     view.reset.setAttribute('aria-label', 'Reset ' + timer.name + ' to ' + formatTime(timer.durationMs));
     view.remove.setAttribute('aria-label', 'Remove ' + timer.name);
@@ -107,6 +178,7 @@ function addCard(timer) {
         status: card.querySelector('.timer-status'),
         toggle: card.querySelector('.start-pause'),
         reset: card.querySelector('.reset'),
+        until: card.querySelector('.until'),
         remove: card.querySelector('.remove')
     };
     cards.set(timer.id, view);
@@ -119,6 +191,7 @@ function addCard(timer) {
         updateCard(timer);
     }, fitLabel);
     inlineEdit(view.time, value => {
+        if (isClockTimer(timer)) return;
         const duration = parseDuration(value);
         if (duration === null) {
             hint.textContent = 'Enter a positive duration such as 50, 45:00 or 1:15:00.';
@@ -142,6 +215,7 @@ function addCard(timer) {
         save();
         updateCard(timer);
     });
+    view.until.addEventListener('click', () => openClockEditor(timer));
     view.remove.addEventListener('click', () => {
         if (timerStatus(timer) === 'running' && !window.confirm('Remove the running ' + timer.name + ' timer?')) return;
         timers = timers.filter(item => item.id !== timer.id);
